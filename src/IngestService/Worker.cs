@@ -1,5 +1,5 @@
 using System.Text.Json;
-using IngestService.Data;
+using IotMonitor.Data;
 using MQTTnet;
 
 namespace IngestService;

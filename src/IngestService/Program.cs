@@ -1,5 +1,5 @@
 using IngestService;
-using IngestService.Data;
+using IotMonitor.Data;
 using Microsoft.EntityFrameworkCore;
 
 var builder = Host.CreateApplicationBuilder(args);

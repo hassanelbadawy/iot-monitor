@@ -1,7 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 
-namespace IngestService.Data;
-
+namespace IotMonitor.Data;
 public class IotDbContext(DbContextOptions<IotDbContext> options) : DbContext(options)
 {
     public DbSet<Reading> Readings => Set<Reading>();

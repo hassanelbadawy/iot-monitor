@@ -1,5 +1,4 @@
-namespace IngestService.Data;
-
+namespace IotMonitor.Data;
 public class Alert
 {
     public int Id { get; set; }

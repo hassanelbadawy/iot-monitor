@@ -4,10 +4,10 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
-namespace IngestService.Migrations;
+namespace IotMonitor.Data.Migrations;
 
 /// <inheritdoc />
-public partial class _20261203003010_InitialCreate : Migration
+public partial class _20261203004410_InitialCreate : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)

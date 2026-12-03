@@ -1,4 +1,4 @@
-namespace IngestService.Data;
+namespace IotMonitor.Data;
 
 public class Reading
 {

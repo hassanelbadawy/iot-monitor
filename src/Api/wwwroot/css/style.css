@@ -1,0 +1,86 @@
+body {
+  font-family: system-ui, sans-serif;
+  margin: 0;
+  background: #f4f6f8;
+  color: #1d2733;
+}
+
+header {
+  background: #0b3d5c;
+  color: #fff;
+  padding: 16px 24px;
+}
+
+header h1 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+
+main {
+  padding: 24px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px;
+  border-left: 6px solid #2e9e5b;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.card.alert {
+  border-left-color: #d6342c;
+  background: #fff5f4;
+}
+
+.card h3 {
+  margin: 0 0 8px;
+}
+
+.panel {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.panel h2 {
+  margin-top: 0;
+  font-size: 18px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid #e3e7eb;
+  font-size: 14px;
+}
+
+.muted {
+  color: #6b7785;
+  font-size: 13px;
+}
+
+header .muted {
+  color: #b8c7d3;
+}
+.card.offline {
+  border-left-color: #8a949e;
+  background: #eef0f2;
+  opacity: 0.7;
+}
