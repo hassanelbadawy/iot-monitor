@@ -26,6 +26,7 @@ main {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 16px;
+  margin-top: 24px;
 }
 
 .card {
@@ -84,3 +85,49 @@ header .muted {
   background: #eef0f2;
   opacity: 0.7;
 }
+.toolbar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.control-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #e3e7eb;
+}
+
+.control-row strong {
+  min-width: 90px;
+}
+
+button {
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: #0b3d5c;
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover:not(:disabled) {
+  background: #14597f;
+}
+
+button:disabled {
+  background: #b8c3cc;
+  cursor: not-allowed;
+}
+
+.badge {
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  color: #fff;
+}
+
+.badge.on { background: #2e9e5b; }
+.badge.off { background: #8a949e; }

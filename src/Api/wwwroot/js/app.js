@@ -85,15 +85,64 @@ function renderAlerts(alerts) {
     return tr;
   }));
 }
+let controlsKey = '';
+
+async function act(url) {
+  try {
+    const res = await fetch(url, { method: 'POST' });
+    if (!res.ok) throw new Error(`${url} -> ${res.status}`);
+    await refresh();
+  } catch (e) {
+    document.getElementById('status').textContent = 'Action failed: ' + e.message;
+  }
+}
+
+function renderControls(devices) {
+  // مانعيدش بناء الأزرار إلا لو الحالة اتغيّرت، عشان الضغطة ما تضيعش وقت التحديث
+  const key = JSON.stringify(devices);
+  if (key === controlsKey) return;
+  controlsKey = key;
+
+  const container = document.getElementById('controls');
+  container.replaceChildren(...devices.map(d => {
+    const row = document.createElement('div');
+    row.className = 'control-row';
+
+    const name = document.createElement('strong');
+    name.textContent = d.id;
+
+    const state = document.createElement('span');
+    state.className = 'badge ' + (d.running ? 'on' : 'off');
+    state.textContent = d.running ? 'Running' : 'Stopped';
+
+    const id = encodeURIComponent(d.id);
+
+    const toggle = document.createElement('button');
+    toggle.textContent = d.running ? 'Stop' : 'Start';
+    toggle.onclick = () => act(`/api/simulator/devices/${id}/${d.running ? 'stop' : 'start'}`);
+
+    const fault = document.createElement('button');
+    fault.textContent = 'Trigger fault';
+    fault.disabled = !d.running;
+    fault.onclick = () => act(`/api/simulator/devices/${id}/fault`);
+
+    row.append(name, state, toggle, fault);
+    return row;
+  }));
+}
+
+document.getElementById('start-all').onclick = () => act('/api/simulator/start-all');
+document.getElementById('stop-all').onclick = () => act('/api/simulator/stop-all');
 
 async function refresh() {
   try {
-    const devices = (await getJson('/api/devices'))
+        renderControls(await getJson('/api/simulator/devices'));
+        const devices = (await getJson('/api/devices'))
       .sort((a, b) => a.deviceId.localeCompare(b.deviceId));
-    renderCards(devices);
-    await renderChart(devices.map(d => d.deviceId));
-    renderAlerts(await getJson('/api/alerts?limit=10'));
-    document.getElementById('status').textContent =
+      renderCards(devices);
+      await renderChart(devices.map(d => d.deviceId));
+      renderAlerts(await getJson('/api/alerts?limit=10'));
+      document.getElementById('status').textContent =
       'Updated ' + new Date().toLocaleTimeString();
   } catch (e) {
     document.getElementById('status').textContent = 'Connection problem: ' + e.message;

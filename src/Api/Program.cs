@@ -1,9 +1,11 @@
+using Api.Simulation;
 using IotMonitor.Data;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
-
+builder.Services.AddSingleton<DeviceSimulatorService>();
+builder.Services.AddHostedService(sp => sp.GetRequiredService<DeviceSimulatorService>());
 builder.Services.AddDbContext<IotDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
 builder.Services.AddOpenApi();
@@ -64,7 +66,32 @@ app.MapGet("/api/alerts", async (int? limit, IotDbContext db) =>
     return Results.Ok(items);
 });
 
+// التحكم في الأجهزة المحاكاة
+app.MapGet("/api/simulator/devices", (DeviceSimulatorService sim) =>
+    sim.Devices.Select(d => new SimDeviceDto(d.Id, d.Running)));
+
+app.MapPost("/api/simulator/devices/{id}/start", (string id, DeviceSimulatorService sim) =>
+    sim.SetRunning(id, true) ? Results.Ok() : Results.NotFound());
+
+app.MapPost("/api/simulator/devices/{id}/stop", (string id, DeviceSimulatorService sim) =>
+    sim.SetRunning(id, false) ? Results.Ok() : Results.NotFound());
+
+app.MapPost("/api/simulator/devices/{id}/fault", (string id, DeviceSimulatorService sim) =>
+    sim.TriggerFault(id) ? Results.Ok() : Results.BadRequest("Unknown device or device is stopped"));
+
+app.MapPost("/api/simulator/start-all", (DeviceSimulatorService sim) =>
+{
+    sim.SetAllRunning(true);
+    return Results.Ok();
+});
+
+app.MapPost("/api/simulator/stop-all", (DeviceSimulatorService sim) =>
+{
+    sim.SetAllRunning(false);
+    return Results.Ok();
+});
 app.Run();
 
 record ReadingDto(string DeviceId, double Temperature, double Vibration, DateTime Timestamp);
 record AlertDto(string DeviceId, string Message, double Value, DateTime Timestamp);
+record SimDeviceDto(string Id, bool Running);
