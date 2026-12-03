@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Api/Api.csproj" />
+    <Project Path="src/IngestService/IngestService.csproj" />
+    <Project Path="src/Simulator/Simulator.csproj" />
+  </Folder>
+</Solution>
