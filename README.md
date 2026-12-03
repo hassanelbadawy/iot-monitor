@@ -2,7 +2,7 @@
 
 A small industrial IoT monitoring system: simulated devices publish telemetry over MQTT, a .NET service validates and stores it in PostgreSQL, and a live dashboard shows device status, charts and alerts.
 
-![Dashboard](docs/dashboard.png)
+![Dashboard](docs/1.png)
 
 ## Architecture
 
